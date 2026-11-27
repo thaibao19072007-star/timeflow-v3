@@ -1,0 +1,11 @@
+TIMEFLOW V3.0
+1. Sao lưu phiên bản cũ trước khi cập nhật. Giải nén ZIP, tải các file ở gốc ZIP lên repository timeflow hiện tại, Commit changes.
+2. GitHub Pages xuất bản lại. Mở web bằng Safari / ứng dụng đã thêm vào màn hình chính, tải lại để nhận V3.
+3. Tải file Lich-ca-nhan-TimeFlow-V3.json RIÊNG về Tệp iPhone. Không tải file lịch cá nhân này lên GitHub công khai.
+4. Trong TimeFlow > Mục tiêu > Nhập kế hoạch cá nhân JSON > chọn file. Chọn ngày ở tab Lịch ngày, quay lại Mục tiêu chọn 1 hoặc 4 tuần và Tạo lịch từ mẫu. Lịch sẽ bắt đầu từ thứ Hai của tuần đang xem.
+5. Chỉnh giờ hai môn thứ 6 và giờ di chuyển; đối chiếu giờ trường. Tạo lịch mới theo từng đợt, không dùng thời khóa biểu cũ cho cả năm.
+6. Bật chuông mỗi lần cần. Web chỉ đáng tin cậy khi đang mở và không khóa màn hình. Xuất ngày/tuần .ics và nhập vào Lịch iPhone, kiểm tra cảnh báo, tránh nhập trùng. Với việc quan trọng hãy dùng báo thức hệ thống.
+7. Lưu cục bộ, không tự đồng bộ. Sao lưu JSON định kỳ. V3 đọc bản sao lưu V1/V2 và giữ lịch hiện tại khi cập nhật cùng địa chỉ.
+8. Mục tiêu JLPT tháng 7/2027 có điều kiện, tháng 12/2027 là mục tiêu chính; ngày thi chưa xác nhận.
+
+9. Tab Điểm số: mục tiêu B+ cả 6 môn. Ngưỡng 8,0 chỉ minh họa, chỉnh theo quy chế. Trọng số chưa điền sẵn; nhập theo đề cương, tổng 100%. Sao lưu V3 bao gồm điểm. Lịch V2 đã nhập vẫn dùng được; kiểm tra điểm trong buổi rà soát Chủ nhật.
