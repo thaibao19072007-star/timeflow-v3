@@ -1,3 +1,17 @@
+TIMEFLOW V5.8 — ADAPTIVE AI · PREVIEW
+
+CÀI ĐẶT V5.8: Sao lưu JSON từ app cũ. Giải nén và tải toàn bộ 17 file ở thư mục gốc ZIP lên đúng thư mục website hiện tại (không tải qa, bản sao hay token). Giữ ZIP V5.7 để dự phòng. Commit changes, kiểm tra Pages, đóng các cửa sổ TimeFlow rồi mở lại khi có mạng. Hỏi TimeFlow > Kiểm tra offline: Cache V5.8 phải đủ 18/18 tài nguyên. Nếu chưa đủ, không xóa app/dữ liệu; mở lại khi có mạng. Không cần đổi Worker V4.3, D1 hay API key.
+
+ADAPTIVE AI: Hỏi TimeFlow > Adaptive AI. Bấm nút gợi ý hoặc nhập/nói:
+- Phân tích thói quen học tập: thống kê 7 ngày, việc đã đến cuối giờ, thời lượng theo lịch và Focus tách biệt; việc chưa đánh dấu xong không đồng nghĩa chưa học.
+- Nên học bao lâu: ưu tiên thời lượng đã lưu; nếu chưa lưu, dùng trung vị các phiên Focus 10–120 phút trong 7 ngày (ít nhất 3 mẫu), làm tròn 5 phút và giới hạn 15–45 phút; thiếu dữ liệu dùng 30 phút. Không tự sửa sở thích.
+- Lập kế hoạch thích nghi ngày mai [mỗi phiên 25 phút]: tối đa 3 phiên, hạn gần nhất trước, tránh lịch trùng, khoảng nghỉ tối thiểu 10 phút, khung giờ và giờ yên tĩnh. Chỉ lưu sau khi xác nhận. Nếu không đủ giờ trước hạn, báo không xếp được.
+- Việc quá hạn: liệt kê riêng việc quá giờ và deadline chưa hoàn thành.
+- Dời việc [tên chính xác] sang ngày mai: chỉ dời một việc quá giờ chưa xong, không sửa deadline, giữ ID và xóa snooze cũ của việc này. Kiểm tra giờ trống, nếu deadline cùng tên thì không xếp sau hạn. Nếu tên trùng hoặc không tìm thấy, yêu cầu dùng Lịch. Kiểm tra lại kế hoạch trước khi xác nhận. Không tự thay đổi dữ liệu.
+
+QA V5.8: 91/91 Node tests (78 cũ + 13 mới). Chromium UI mô phỏng storage, micro, giọng đọc và offline; đã thử báo cáo, đề xuất thời lượng, hủy và xác nhận kế hoạch thích nghi. Chưa thử cold-start offline bằng Service Worker, Safari/iPhone thật, Web Push hoặc loa/micro thật. Trợ lý theo quy tắc, không phải LLM; không gửi dữ liệu app tới API AI. Micro và đọc tiếng Việt offline vẫn phụ thuộc gói giọng nói cục bộ. Web Push cần mạng; các nhắc cũ trên máy chủ có thể tồn tại tới khi đồng bộ thành công.
+
+--- LỊCH SỬ TÍNH NĂNG / CHỈ THAM KHẢO ---
 TIMEFLOW V5.7 — AI MEMORY · PREVIEW
 
 CẬP NHẬT: Sao lưu JSON hoặc bản sao mã hóa TimeFlow hiện tại vào Tệp. Giữ ZIP V5.4 để dự phòng. Không tải dữ liệu riêng hay token lên GitHub. Giải nén và tải 15 file website vào đúng thư mục chứa index.html của repo hiện tại. Commit changes, kiểm tra Pages thành công, đóng tất cả cửa sổ TimeFlow rồi mở lại khi có mạng. Không đổi repo/đường dẫn, không xóa app hoặc dữ liệu Safari. Không cần cập nhật Worker V4.3, D1 hay token. Icon mới có thể bị iOS giữ trong cache màn hình chính; không gỡ app chỉ để đổi icon.
