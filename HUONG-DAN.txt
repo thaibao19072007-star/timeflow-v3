@@ -1,3 +1,14 @@
+TIMEFLOW V5.9 — CONVERSATIONAL AI · PREVIEW
+
+CÀI ĐẶT: Sao lưu JSON hoặc bản sao mã hóa từ TimeFlow hiện tại. Giải nén ZIP Web và tải toàn bộ 18 file gốc lên đúng thư mục website đang dùng. Không tải qa, bản sao cá nhân hay token lên GitHub. Giữ ZIP V5.8 dự phòng. Commit changes; đóng tất cả cửa sổ TimeFlow rồi mở lại khi có mạng. Hỏi TimeFlow > Kiểm tra offline: cần Cache V5.9 đủ 19/19 tài nguyên. Không xóa app, dữ liệu Safari hoặc đổi đường dẫn. Không đổi Worker V4.3 hoặc D1.
+
+HỘI THOẠI: Nhấn Hỏi TimeFlow, nhập chữ hoặc dùng micro đã cấp quyền. Ví dụ: “Nhắc mình nộp bài Python” → “Ngày mai” → “Tám giờ” → “Tối”. Kiểm tra bản xem trước (20:00) rồi bấm Xác nhận. “Xếp lịch học Python” → “Ngày mai” → “7 giờ tối” → “45 phút”. Hỏi “Mai mình phải học môn gì nhỉ?”, “Điểm trung bình của mình là bao nhiêu?”, “Ngày mai lúc tám giờ tối nhắc mình nộp bài”. Chỉ hỗ trợ các dạng câu đã định nghĩa; không phải LLM. Giờ 1–12 dạng nói thiếu buổi cần bổ sung sáng/chiều/tối; dạng 24 giờ 08:00 được hiểu là sáng. Ngày/tháng thiếu năm dùng năm hiện tại. Dùng “Hủy” để bỏ nháp, hoặc đặt câu hỏi khác. Bản nháp chỉ tồn tại trong hộp thoại hiện tại, không lưu trong bộ nhớ dài hạn. Không tự lưu hoặc thực hiện lệnh khi chưa xác nhận. Lệnh thay đổi nhiều mục hoặc có điều kiện không được tự thực hiện. Thời điểm nhắc tương đối được giữ cố định ở lúc đề xuất; nếu dữ liệu hay cảnh báo thay đổi trước khi xác nhận, hỏi lại. Giữ nguyên các chức năng V5.8.
+
+OFFLINE: Logic hội thoại không cần Internet hay API AI. Chỉ khi cache đủ mới có thể kỳ vọng mở app offline; kiểm tra trên iPhone bằng chế độ máy bay rồi đóng/mở lại. Micro/giọng nói offline phụ thuộc gói tiếng Việt cục bộ của trình duyệt và thiết bị. Web Push cần mạng; âm thanh tùy chỉnh chỉ khi app đang mở và được cấp quyền. Không sử dụng như báo thức hệ thống cho lịch quan trọng. Không đổi cấu hình bảo mật, khóa lưu trữ timeflow-v1, avatar hoặc Finance Pro.
+
+QA V5.9: 107/107 Node (91 bài hồi quy + 16 mới). Chromium UI giả lập storage, offline, mic, giọng nói; kiểm tra hội thoại nhiều lượt, xác nhận, hủy, giữ dữ liệu. Bài thử Service Worker thật bị chặn ERR_BLOCKED_BY_ADMINISTRATOR khi truy cập localhost; chưa xác minh cold-start offline, Safari, micro/loa iPhone hoặc Cloudflare thật. Chưa triển khai lên GitHub của bạn. QA ZIP chứa mã nguồn và bài thử. 
+
+--- HƯỚNG DẪN CÁC BẢN CŨ (THAM KHẢO, KHÔNG DÙNG SỐ PHIÊN BẢN CŨ ĐỂ CÀI) ---
 TIMEFLOW V5.8 — ADAPTIVE AI · PREVIEW
 
 CÀI ĐẶT V5.8: Sao lưu JSON từ app cũ. Giải nén và tải toàn bộ 17 file ở thư mục gốc ZIP lên đúng thư mục website hiện tại (không tải qa, bản sao hay token). Giữ ZIP V5.7 để dự phòng. Commit changes, kiểm tra Pages, đóng các cửa sổ TimeFlow rồi mở lại khi có mạng. Hỏi TimeFlow > Kiểm tra offline: Cache V5.8 phải đủ 18/18 tài nguyên. Nếu chưa đủ, không xóa app/dữ liệu; mở lại khi có mạng. Không cần đổi Worker V4.3, D1 hay API key.

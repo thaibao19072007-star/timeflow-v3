@@ -1,0 +1,36 @@
+/* Local Vietnamese dialogue normalizer. No network or data mutation. */
+(function(root){'use strict';
+const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLowerCase();
+const tidy=s=>String(s??'').normalize('NFC').trim().replace(/\s+/g,' ').replace(/[?!.,]+$/,'').trim();
+const pad=n=>String(n).padStart(2,'0');
+const words={mot:1,hai:2,ba:3,bon:4,tu:4,nam:5,sau:6,bay:7,tam:8,chin:9,muoi:10,'muoi mot':11,'muoi hai':12};
+const num=s=>/^\d+$/.test(s)?+s:words[s];
+const dates='hom nay|ngay mai|ngay kia|mai|\\d{4}-\\d{2}-\\d{2}|\\d{1,2}/\\d{1,2}(?:/\\d{4})?';
+function dateValue(q,C,now){if(q==='hom nay')return C.day(now);if(q==='mai'||q==='ngay mai')return C.plus(C.day(now),1);if(q==='ngay kia')return C.plus(C.day(now),2);let m=q.match(/^(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?$/);const d=m?`${m[3]||now.getFullYear()}-${pad(m[2])}-${pad(m[1])}`:q;return /^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(+new Date(d+'T12:00:00'))&&C.day(new Date(d+'T12:00:00'))===d?d:null;}
+function timeValue(q){q=q.replace(/^(?:luc|vao) /,'').replace(/^buoi /,'');let m=q.match(/^(?:(sang|chieu|toi|trua) )?(\d{1,2}|muoi mot|muoi hai|mot|hai|ba|bon|tu|nam|sau|bay|tam|chin|muoi)(?::(\d{2})| (?:gio|h)(?: ?(\d{1,2})(?: phut)?| (ruoi))?)?(?: (sang|chieu|toi|trua))?$/);if(!m)return null;let h=num(m[2]),min=m[5]?30:+(m[3]||m[4]||0),period=m[1]||m[6];if(m[1]&&m[6]&&m[1]!==m[6])return {error:'Hai buổi không khớp.'};if(period){if(h<1||h>12)return {error:'Giờ theo buổi phải từ 1 đến 12.'};h=period==='sang'?h%12:period==='trua'&&h===12?12:h%12+12;}if(h>23||min>59)return {error:'Giờ không hợp lệ.'};if(!period&&!m[3]&&h>=1&&h<=12)return {ambiguous:true,h,min};return {time:pad(h)+':'+pad(min)};}
+function stripPolite(raw){let s=tidy(raw),n=norm(s);const pre=n.match(/^(?:timeflow oi[, ]+|ai oi[, ]+|ban oi[, ]+|ban co the |giup minh |giup toi |lam on )/);if(pre)s=s.slice(pre[0].length);n=norm(s);const end=n.match(/ (?:nhe|nha|nhi|a|voi|duoc khong|duoc ko|giup minh|giup toi)$/);if(end)s=s.slice(0,-end[0].length);return s.trim();}
+function aliases(raw){const s=stripPolite(raw),q=norm(s);const m=q.match(/^(?:(hom nay|ngay mai|mai|ngay kia|tuan nay|tuan sau) )?(?:minh |toi )?(?:co )?(?:phai |can )?(?:di hoc|hoc|lam) (?:mon |viec )?gi(?: (hom nay|ngay mai|mai|ngay kia|tuan nay|tuan sau))?(?: khong)?$/);if(m)return 'Lịch '+(m[1]||m[2]||'hôm nay');if(/^(?:minh |toi )?(?:nen|can|phai) (?:lam|hoc) gi truoc(?: bay gio)?$/.test(q))return 'Nên làm gì trước';if(/^(?:han nop|deadline) (?:nao )?(?:gan|som) nhat(?: la gi)?$/.test(q))return 'Deadline gần nhất';if(/^(?:gpa|diem trung binh)(?: cua (?:minh|toi))? (?:la |duoc )?bao nhieu$/.test(q))return 'GPA hiện tại';if(/^(?:tuan nay )?(?:minh |toi )?da (?:hoc|tap trung) bao lau(?: tuan nay)?$/.test(q))return 'Focus '+(q.includes('tuan nay')?'tuần này':'hôm nay');if(/^(?:xin chao|chao|hello|hi)$/.test(q))return null;return s;}
+function finish(d,C,now){if(!d.date)return {draft:d,text:'Bạn muốn '+d.title+' vào ngày nào? Ví dụ: ngày mai hoặc 05/12.'};if(!d.time)return {draft:d,text:d.ambiguous?'Bạn muốn '+d.ambiguous.h+' giờ sáng hay chiều/tối?':'Mấy giờ? Ví dụ: 19:30 hoặc 7 giờ tối.'};if(d.kind==='task'&&!d.duration)return {draft:d,text:'Bạn muốn học bao nhiêu phút? Ví dụ: 45 phút.'};const prefix={alarm:'Nhắc mình',task:'Tạo lịch',deadline:'Tạo deadline'}[d.kind];return {query:`${prefix} ${d.title} ${d.date} lúc ${d.time}${d.kind==='task'?' trong '+d.duration+' phút':''}`,draft:null};}
+function prepare(raw,previous,C,now=new Date()){
+ let s=stripPolite(raw),q=norm(s);const front=q.match(new RegExp('^('+dates+') (.+?) (nhac (?:minh |toi ))(.+)$'));if(front){const prefixLen=front[1].length+front[2].length+2;const title=s.slice(prefixLen+front[3].length);s='Nhắc mình '+title+' '+front[1]+' '+front[2];q=norm(s);}if(/^(?:huy|bo qua|thoi|khong lam nua|huy lenh)$/.test(q))return {draft:null,text:'Đã hủy bản nháp. Không thay đổi dữ liệu.'};
+ if(/^(?:xin chao|chao|hello|hi)$/.test(q))return {draft:null,text:'Chào bạn! Mình có thể xem lịch, nhắc việc, deadline và lên kế hoạch học tập.'};
+ if(previous){const d={...previous};let m;if(!d.date&&(m=q.match(new RegExp('^(?:vao |ngay )?('+dates+')(?: (.+))?$')))){const date=dateValue(m[1],C,now);if(!date)return {draft:d,text:'Ngày không hợp lệ. Hãy chọn lại.'};d.date=date;if(m[2]){const t=timeValue(m[2]);if(t?.time)d.time=t.time;else if(t?.ambiguous)d.ambiguous=t;else return {draft:d,text:t?.error||'Chưa rõ giờ. Bạn muốn lúc mấy giờ?'};}return finish(d,C,now);}
+ if(d.date&&!d.time){let t;if(d.ambiguous&&/^(?:buoi )?(sang|chieu|toi|trua)$/.test(q))t=timeValue(d.ambiguous.h+':'+pad(d.ambiguous.min)+' '+q.replace(/^buoi /,''));else t=timeValue(q);if(t){if(t.error)return {draft:d,text:t.error+' Hãy chọn lại.'};if(t.ambiguous)d.ambiguous=t;else{d.time=t.time;delete d.ambiguous;}return finish(d,C,now);}}
+ if(d.date&&d.time&&d.kind==='task'&&(m=q.match(/^(?:trong )?(\d{1,3}) phut$/))){if(+m[1]<1||+m[1]>180)return {draft:d,text:'Chọn thời lượng từ 1 đến 180 phút.'};d.duration=+m[1];return finish(d,C,now);}
+ }
+ // Do not interpret multi-command or quoted/conditional instructions as write drafts.
+ if(/^(?:nhac |tao |them |xep |dat |danh dau |bat dau |doi viec )/.test(q)&&(/[;\n]/.test(raw)||/\b(?:roi|sau do|dong thoi|neu|khong can|khong muon|va (?:nhac|tao|them|dat|danh dau|bat dau|doi))\b/.test(q)))return {draft:null,text:'Mình chỉ chuẩn bị một lệnh rõ ràng mỗi lần. Hãy tách các yêu cầu.'};
+ const prefix=q.match(/^(nhac (?:minh |toi )|tao bao gio |dat bao gio |tao lich |them lich |xep lich |tao cong viec |tao deadline |them deadline )/);
+ if(prefix){let p=prefix[0],tail=s.slice(p.length),n=norm(tail),kind=p.includes('deadline')?'deadline':/lich|cong viec/.test(p)?'task':'alarm';
+ if(/\bsau \d{1,3} phut$/.test(n)&&kind==='alarm')return {query:'Nhắc mình '+tail,draft:null};
+ // Leave existing explicit canonical commands (including explicit duration) intact after parsing into a fixed absolute date/time.
+ let duration=null;const dm=n.match(/ trong (\d{1,3}) phut$/);if(dm){duration=+dm[1];tail=tail.slice(0,-dm[0].length);n=norm(tail);if(kind!=='task'||duration<1||duration>180)return {draft:null,text:'Thời lượng chỉ áp dụng cho lịch, từ 1–180 phút.'};}
+ const m=n.match(new RegExp('^(.+?) (?:vao )?('+dates+')(?: (.+))?$'));
+ if(m){const d={kind,title:tail.slice(0,m[1].length),date:dateValue(m[2],C,now),time:null,duration};if(!d.date)return {draft:null,text:'Ngày không hợp lệ.'};if(m[3]){const t=timeValue(m[3]);if(t?.time)d.time=t.time;else if(t?.ambiguous)d.ambiguous=t;else return {draft:null,text:t?.error||'Chưa rõ giờ. Dùng 19:30 hoặc 7 giờ tối.'};}if(d.kind==='task'&&d.time&&!d.duration&&/^tao lich |^tao cong viec /.test(p))d.duration=60;return finish(d,C,now);}
+ // Only a title without explicit temporal markers is eligible for a new draft.
+ if(!tail||tail.length>100||/\b(?:luc|vao|sau|gio|phut|tuan|ngay|thu|sang|chieu|toi)\b|\d{1,2}:\d{2}/.test(n))return {query:s,draft:null};return finish({kind,title:tail,date:null,time:null,duration},C,now);
+ }
+ return {query:aliases(s)||s,draft:null};
+}
+const api={prepare,timeValue,dateValue};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.TFConversation=api;
+})(globalThis);
