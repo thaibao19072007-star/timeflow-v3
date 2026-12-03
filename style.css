@@ -30,3 +30,6 @@ body{background:radial-gradient(ellipse at 5% 0,var(--glow),transparent 430px),r
 .offline-status{padding:10px 12px;border:1px solid var(--line,#64748b);border-radius:12px;font-size:.85rem}#agentPreview{margin:10px 0}#agentSummary{white-space:pre-wrap}#agentWarnings{white-space:pre-wrap}
 
 #agentSummary,#agentWarnings{white-space:pre-wrap;overflow-wrap:anywhere}#voiceDialog.speaking #voiceSpeak{outline:2px solid #7de6d4;animation:voicePulse 1.5s ease-in-out infinite}#voiceDialog input[type=range]{padding:0;min-height:28px}#voiceDialog details.roadcard{margin-top:10px}@media(prefers-reduced-motion:reduce){#voiceDialog.speaking #voiceSpeak{animation:none}}
+
+/* AI Memory */
+.memory-panel{border:1px solid var(--line, #52617a);margin-block:12px}.memory-summary{white-space:pre-line;line-height:1.6;font-size:.88rem;padding:12px;border-radius:12px;background:rgba(127,145,190,.11)}.memory-panel summary{font-weight:700}.memory-panel .fields{margin-top:10px}
