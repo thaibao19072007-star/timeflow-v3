@@ -1,5 +1,5 @@
-const CACHE='timeflow-v5.2-premium-'+self.registration.scope;
-const ASSETS=['./','./index.html','./style.css?v=5.2','./core.js?v=5.2','./app.js?v=5.2','./premium.js?v=5.2','./reminder.js?v=5.2','./manifest.webmanifest?v=5.2','./icon-192.png?v=5.2','./icon-512.png?v=5.2','./icon-192.png','./icon-512.png'];
+const CACHE='timeflow-v5.3-premium-'+self.registration.scope;
+const ASSETS=['./','./index.html','./style.css?v=5.3','./core.js?v=5.3','./app.js?v=5.3','./premium.js?v=5.3','./reminder.js?v=5.3','./manifest.webmanifest?v=5.3','./icon-192.png?v=5.3','./icon-512.png?v=5.3','./icon-192.png','./icon-512.png'];
 // Wait for old clients to close; retain old caches for rollback. Never clear local data.
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);try{await c.addAll(ASSETS.map(url=>new Request(new URL(url,self.registration.scope),{cache:'reload'})))}catch(err){await caches.delete(CACHE);throw err}})()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));

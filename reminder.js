@@ -1,4 +1,4 @@
-/* V5.2 reminder hub: local activity history, single alarms, explicit snooze. */
+/* V5.3 reminder hub: local activity history, single alarms, explicit snooze. */
 (()=>{'use strict';const C=TF5,P=()=>state.premium;
 const put=(parent,tag,text,cls)=>{const x=element(tag,text,cls);parent.append(x);return x};const btn=(parent,text,fn)=>{const x=action(text,text,fn);parent.append(x);return x};const fmt=ms=>new Date(ms).toLocaleString('vi-VN');
 function refresh(){const p=P(),now=Date.now(),up=C.reminderPlan(state.tasks,p,now).filter(j=>j.at>now),n=p.inbox.filter(x=>!x.read).length;$('alarmSummary').textContent=up.length+' mốc sắp tới · '+n+' chưa đọc';}
@@ -18,5 +18,13 @@ function syncControls(){const a=P().alarm;$('alarmVolume').value=a.volume;$('vol
 // Preview temporary selection without persisting unsaved settings.
 $('alarmPreview').onclick=async()=>{const config=C.alarmConfig({...P().alarm,tone:$('alarmTone').value,volume:Number($('alarmVolume').value),length:Number($('alarmLength').value)});if(await unlock()){ring(config);if(C.quietAt(Date.now(),P().quiet))toast('Giờ yên tĩnh đang bật; không phát chuông.')}};
 
+// Local-only delayed test. Never writes tasks, inbox or sends push.
+let delayTimer=null,delayInterval=null;
+const testStatus=$('alarmDelayStatus'),cancelButton=$('alarmDelayCancel');
+function cancelDelay(message){clearTimeout(delayTimer);clearInterval(delayInterval);delayTimer=null;delayInterval=null;cancelButton.hidden=true;$('alarmDelayTest').disabled=false;if(message)testStatus.textContent=message;}
+cancelButton.onclick=()=>cancelDelay('Đã hủy bài thử.');
+document.addEventListener('visibilitychange',()=>{updateAudioStatus();if(document.hidden&&delayTimer!==null)cancelDelay('Đã hủy bài thử vì ứng dụng không còn mở.');});
+$('alarmDelayTest').onclick=async()=>{if(delayTimer!==null)return;$('alarmDelayTest').disabled=true;if(!await unlock()){cancelDelay('Chưa cấp quyền âm thanh.');return}if(document.hidden||C.quietAt(Date.now(),P().quiet)){cancelDelay('Không chạy thử khi ẩn ứng dụng hoặc trong giờ yên tĩnh.');return}stopRing();const config=C.alarmConfig({...P().alarm,tone:$('alarmTone').value,volume:Number($('alarmVolume').value),length:Number($('alarmLength').value)}),end=Date.now()+10000;cancelButton.hidden=false;const draw=()=>{testStatus.textContent='Báo thử sau '+Math.max(0,Math.ceil((end-Date.now())/1000))+' giây…'};draw();delayInterval=setInterval(draw,250);delayTimer=setTimeout(()=>{cancelDelay();const played=ring(config);testStatus.textContent=played?'Đã phát chuông thử. Nhấn Dừng chuông để kết thúc.':'Không phát được: kiểm tra quyền âm thanh, giờ yên tĩnh và trạng thái ứng dụng.'},10000)};
+updateAudioStatus();
 refresh();
 })();
