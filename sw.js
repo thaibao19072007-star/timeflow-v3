@@ -1,7 +1,8 @@
-const CACHE='timeflow-v4.1.0';
-const ASSETS=['./','./index.html','./style.css?v=4.1','./app.js?v=4.1','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('timeflow-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(fetch(e.request).catch(()=>caches.match(e.request).then(r=>r||(e.request.mode==='navigate'?caches.match('./index.html'):Response.error()))))});
+const CACHE='timeflow-v5.0-premium-'+self.registration.scope;
+const ASSETS=['./','./index.html','./style.css?v=5.0','./core.js?v=5.0','./app.js?v=5.0','./premium.js?v=5.0','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+// Wait for old clients to close; retain old caches for rollback. Never clear local data.
+self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);try{await c.addAll(ASSETS.map(url=>new Request(new URL(url,self.registration.scope),{cache:'reload'})))}catch(err){await caches.delete(CACHE);throw err}})()));
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const url=new URL(e.request.url);if(!ASSETS.some(a=>new URL(a,self.registration.scope).href===url.href))return;e.respondWith((async()=>{const cache=await caches.open(CACHE);const hit=await cache.match(e.request);return hit||fetch(e.request)})())});
 self.addEventListener('push',e=>{let p={};try{p=e.data?.json()||{}}catch{};e.waitUntil(self.registration.showNotification(typeof p.title==='string'?p.title:'TimeFlow',{body:typeof p.body==='string'?p.body:'Đã đến giờ theo kế hoạch.',icon:new URL('icon-192.png',self.registration.scope).href,tag:typeof p.tag==='string'?p.tag:'timeflow-'+Date.now(),data:{url:self.registration.scope}}));});
 self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil((async()=>{const wins=await self.clients.matchAll({type:'window',includeUncontrolled:true});const c=wins.find(w=>w.url.startsWith(self.registration.scope));if(c){await c.focus();return}await self.clients.openWindow(self.registration.scope)})())});

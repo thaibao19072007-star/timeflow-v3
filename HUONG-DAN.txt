@@ -1,7 +1,20 @@
-TIMEFLOW V4 - CẬP NHẬT WEBSITE
-1. Trên iPhone V3, Cài đặt > Sao lưu JSON; lưu vào Tệp. Không xóa ứng dụng.
-2. Giải nén ZIP web. Tải 8 file bên trong lên thư mục gốc repository timeflow-v3 hiện tại. Không tải ZIP, JSON cá nhân hoặc mã máy chủ lên repo.
-3. Commit changes. Kiểm tra Pages deployment. Mở ứng dụng từ màn hình chính. Đóng mở lại khi có bản mới; footer hiện V4.0. Dữ liệu localStorage cùng origin, key cũ giữ nguyên. Nếu cần dùng Khôi phục JSON.
-4. Xem hướng dẫn trong ZIP server để triển khai máy chủ riêng. Cài đặt > Thông báo nền V4, điền URL worker HTTPS và ACCESS_TOKEN, nhấn kiểm tra kết nối, cho phép thông báo, gửi thử. iOS 16.4+, app màn hình chính, mạng và quyền thông báo là bắt buộc.
-5. Lịch nhắc được đồng bộ khi thay đổi hoặc mở lại app có mạng. Các nhắc đã chọn trước giờ sẽ thêm cả nhắc đúng giờ. Đồng bộ 90 ngày gần nhất trong tương lai (tối đa 1500 nhắc), cần mở lại ứng dụng và tạo lịch tiếp định kỳ. Pomodoro cũng đồng bộ khi bắt đầu/tạm dừng/đặt lại. Khi offline, lịch server cũ có thể vẫn nhắc. Chuông web vẫn có thể phát khi mở app; có thể nhận trùng một thông báo nền.
-6. Thông báo nền không phải báo thức hệ thống, có thể trễ hoặc không có tiếng do mạng, chế độ Tập trung, im lặng, hệ điều hành. Dùng Đồng hồ/Lịch iPhone cho nhắc quan trọng. Chỉ hỗ trợ một thiết bị kết nối với một backend, không đồng bộ điểm hay ghi chú. Mặc định không gửi tên công việc.
+TIMEFLOW V5.0 — STUDENT OS PREMIUM · PREVIEW 1
+
+CẬP NHẬT
+1. Trên TimeFlow hiện tại, vào Cài đặt > Sao lưu JSON, lưu riêng vào Tệp. Giữ ZIP website V4 và bản vá V4.1 để quay lại nếu cần.
+2. Giải nén ZIP V5 Website. Tải toàn bộ 10 tệp trong ZIP vào cùng thư mục gốc repository GitHub Pages đang chạy TimeFlow. Không đổi repository, domain, đường dẫn hay xóa ứng dụng. Không tải bản sao cá nhân/ACCESS_TOKEN lên GitHub.
+3. Commit changes, kiểm tra Pages triển khai thành công. Đóng tất cả cửa sổ TimeFlow (cả Safari nếu đang mở) rồi mở lại khi có mạng; có thể cần đóng mở thêm một lần để Service Worker mới kích hoạt. Footer TIMEFLOW V5.0.
+4. Xác nhận lịch, điểm, mẫu ngoại ngữ còn đầy đủ. Kiểm tra offline bằng cách mở lại khi tắt mạng; sau đó bật mạng, vào Cài đặt > Đồng bộ nhắc giờ > Gửi thông báo thử. Nếu gặp lỗi, không xóa Safari hoặc đặt lại dữ liệu; giữ bản sao và kiểm tra từng bước.
+5. Cài đặt > Premium appearance: chọn Aurora hoặc một trong 9 chủ đề. Giờ yên tĩnh mặc định tắt.
+
+MÁY CHỦ
+Không thay worker V4.3, D1, URL, ACCESS_TOKEN hoặc VAPID. Giữ nguyên API /key, /sync, /test, /off và đăng ký Push. Vẫn là một thiết bị, tối đa 1500 lịch nhắc trong 90 ngày. Chỉ xác nhận nhận thông báo khi iPhone thật đã nhận. Không dùng PWA thay báo thức quan trọng của iOS. Finance Pro không được sửa.
+
+SAO LƯU
+Vẫn dùng khóa localStorage timeflow-v1 và timeflow-push-v4; backup JSON version 3 có thêm trường premium. V5 đọc bản sao cũ; bản V4 sẽ không hiểu dữ liệu bổ sung. Không nhập bản sao cũ nếu không cần vì có thể thay lịch hiện tại. Bản sao mã hóa dùng AES-GCM 256, PBKDF2-SHA256 600000 vòng, salt/IV ngẫu nhiên, xác minh giải mã trước khi xuất. Không chứa token Web Push. Tính năng kiểm tra/giải mã không ghi đè trực tiếp; chỉ xuất JSON plaintext khi người dùng xác nhận. Lưu mật khẩu riêng, không gửi cho người khác. Dữ liệu đang sử dụng vẫn lưu localStorage chưa mã hóa. Không có Recovery Key, PIN, Passkey hoặc chứng nhận bảo mật.
+
+TÍNH NĂNG
+Lịch ngày/tuần/tháng, ưu tiên, tìm giờ trống và dời lịch có xác nhận, lặp hằng ngày/tuần bỏ qua khung trùng, tổng kết ngày, deadline/kỳ thi (đếm ngược cục bộ, tạo nhiệm vụ trong lịch nếu muốn nhắc nền), mục tiêu JLPT/Anh/CNTT tự nhập, ôn tập ngắt quãng, điểm số cũ và GPA hệ 4 theo tín chỉ đã nhập, Focus preset/tùy chỉnh và ghi phiên hoàn tất, báo cáo 7 ngày, heatmap 365 ngày, 9 chủ đề, bố cục gọn, ẩn tổng quan, animation Reduce Motion, giờ yên tĩnh opt-in.
+
+GIỚI HẠN
+Chưa có kho mã hóa đang sử dụng, màn hình khóa, Passkey, đồng bộ nhiều thiết bị, nhật ký gửi push trên máy chủ, trung tâm thông báo đầy đủ, âm thanh môi trường, nhiều mốc nhắc tùy chỉnh, tự động reschedule không xác nhận, xác minh toàn vẹn SHA-256 lúc cài, kiểm toán độc lập. Không có AI API hoặc dịch vụ trả phí. Chưa chạy trên Safari/iPhone hoặc server thật.
