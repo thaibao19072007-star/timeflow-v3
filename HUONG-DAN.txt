@@ -1,3 +1,5 @@
+LƯU Ý: Tài liệu dưới đây là lịch sử V5.9 trở về trước. Cài V6.0 theo HUONG-DAN-V6.txt.
+
 TIMEFLOW V5.9 — CONVERSATIONAL AI · PREVIEW
 
 CÀI ĐẶT: Sao lưu JSON hoặc bản sao mã hóa từ TimeFlow hiện tại. Giải nén ZIP Web và tải toàn bộ 18 file gốc lên đúng thư mục website đang dùng. Không tải qa, bản sao cá nhân hay token lên GitHub. Giữ ZIP V5.8 dự phòng. Commit changes; đóng tất cả cửa sổ TimeFlow rồi mở lại khi có mạng. Hỏi TimeFlow > Kiểm tra offline: cần Cache V5.9 đủ 19/19 tài nguyên. Không xóa app, dữ liệu Safari hoặc đổi đường dẫn. Không đổi Worker V4.3 hoặc D1.
